@@ -14,24 +14,32 @@ metadata before upload.
 
 ## Requirements
 
-- Flutter 3.47 or newer
-- Dart 3.13 or newer
+- Flutter 3.50 or newer and Dart 3.14 through Dart 3.x for this checkout
 - iOS 16.0 or newer
 - macOS 13.0 or newer
+
+The editor uses Flutter’s standalone Material and Cupertino libraries. If your
+app uses a Material host, import `package:material_ui/material_ui.dart` for
+`MaterialApp`, themes, and routes. See the [Flutter design migration guide](
+https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
 
 ## Installation
 
 ```yaml
 dependencies:
-  v_chat_media_editor: ^4.0.1
-  v_platform: ^3.0.0
+  v_chat_media_editor: ^5.0.0
+  v_platform: ^4.0.0
 ```
 
 `v_platform` provides the `VPlatformFile` objects accepted by the editor.
+See the [changelog](CHANGELOG.md) for the Flutter 3.50 migration.
 
 ## Usage
 
 ```dart
+import 'package:material_ui/material_ui.dart';
+import 'package:v_chat_media_editor/v_chat_media_editor.dart';
+
 final result = await Navigator.of(context).push<List<VBaseMediaRes>>(
   MaterialPageRoute(
     builder: (_) => VMediaEditorView(
@@ -72,14 +80,22 @@ currently disabled on web, while cropping is limited to Android and iOS.
 Video playback availability follows the platforms supported by `video_player`.
 Linux supports selection, image/file previews, and typed result generation;
 native video playback and image editing depend on the installed plugins.
+The native drawing screen supplies a local compatibility scope for Flutter
+Painter’s legacy text field so text annotations work in a standalone Material
+app.
 
 ## Development
 
 ```sh
-flutter pub get
-dart format lib test example/lib example/test
+flutter pub get --no-example
+dart fix --apply
+dart format .
 flutter analyze
 flutter test
 ```
+
+Keep the local `v_platform` checkout beside this package to develop the
+migration with the workspace override. See the [example guide](example/README.md)
+for running the demo.
 
 Report issues in the [GitHub issue tracker](https://github.com/v-chat-sdk/v_chat_media_editor/issues).

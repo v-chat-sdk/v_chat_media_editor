@@ -16,6 +16,8 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:v_platform/v_platform.dart';
 
+import 'painter_material_compatibility.dart';
+
 class ImagePinterView extends StatefulWidget {
   final VPlatformFile platformFileSource;
 
@@ -162,7 +164,9 @@ class _ImagePinterViewState extends State<ImagePinterView> {
               child: Center(
                 child: AspectRatio(
                   aspectRatio: backgroundImage!.width / backgroundImage!.height,
-                  child: FlutterPainter(controller: painterController),
+                  child: PainterMaterialCompatibility(
+                    child: FlutterPainter(controller: painterController),
+                  ),
                 ),
               ),
             ),
@@ -378,7 +382,13 @@ class _ImagePinterViewState extends State<ImagePinterView> {
               onPressed: toggleFreeStyleDraw,
             ),
 
-            // Add text
+            IconButton(
+              tooltip: 'Add text',
+              icon: const Icon(Icons.text_fields),
+              onPressed: addText,
+            ),
+
+            // Add shape
             if (painterController.shapeFactory == null)
               PopupMenuButton<ShapeFactory?>(
                 tooltip: "Add shape",

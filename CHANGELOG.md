@@ -1,9 +1,11 @@
-## Unreleased — Flutter 3.50 migration
+## 5.0.0 - 2026-12-02
 
-- Require Flutter 3.50 and Dart 3.14 or newer compatible versions.
-- Migrate maintained Material/Cupertino imports to `material_ui`/`cupertino_ui` where used and apply the official Dart fixes.
-- UI-facing theme and widget types now belong to the new design packages. Consumers must migrate together; legacy SDK `ThemeData`/`TextTheme` are distinct types. Treat this as a breaking release before publishing; no release is performed by this migration.
-- Development examples may use `pubspec_overrides.yaml` for migrated sibling packages. Release compatible dependency versions and update hosted constraints before independent distribution.
+- Require `v_platform ^4.0.0` from pub.dev.
+
+- Require Flutter 3.50 or newer and Dart 3.14 through Dart 3.x.
+- Move the editor screens and example host to standalone `material_ui` and `cupertino_ui`.
+- Update video controls to Chewie 1.18.1, image previews to Cached Network Image 4.1.1, native cropping to Image Cropper 14.0.0, and file selection in the example to File Picker 13.4.1.
+- Expose the text annotation tool in the drawing toolbar. Give Flutter Painter’s legacy text editor its own Material compatibility scope inside the migrated editor.
 
 ## 4.0.1 - 2026-11-04
 

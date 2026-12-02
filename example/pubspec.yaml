@@ -29,14 +29,14 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  material_ui: ^1.11.0
+  material_ui: ^1.12.0
   flutter:
     sdk: flutter
 
-  file_picker: ^13.3.2
+  file_picker: ^13.4.1
   v_chat_media_editor:
     path: ../
-  v_platform: ^3.0.0
+  v_platform: ^4.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

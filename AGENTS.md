@@ -41,6 +41,7 @@ Recent history uses short subjects such as `Support Flutter V3.27` and `update p
 
 Never commit credentials, signing material, local paths, or user media. Do not hand-edit generated plugin registrants or build output; regenerate them with Flutter tooling.
 
-## Local package migration dependencies
+## Package release dependencies
 
-The development overrides in `pubspec_overrides.yaml`, `example/pubspec_overrides.yaml` point to migrated sibling packages in the organized workspace. Keep the relative layout when developing this migration. Hosted releases may still expose legacy Material theme types. Before distributing a checkout independently, release compatible dependency versions and update its hosted constraints; do not publish local paths or force incompatible overrides.
+Use hosted dependencies for published packages. The example may depend on its
+own package through a relative path. Keep developer overrides local.
